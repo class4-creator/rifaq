@@ -1,0 +1,10 @@
+{
+  "name": "simplified v15-1 Al-Rifaq Graduate Studies SIS (Decree 501)-WCAG",
+  "description": "Full-stack bilingual (ar-LY / en-US) Graduate Studies Student Information System for Al-Rifaq Libyan Private University compliant with Libyan Higher Education Decree No. 501 of 2010 and its amendments.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

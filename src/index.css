@@ -1,0 +1,567 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-latin: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    --brand-primary: #065f46;
+    --brand-primary-hover: #064e3b;
+    --brand-primary-soft: rgba(6, 95, 70, 0.09);
+    --brand-accent: #022c22;
+    --brand-radius: 8px;
+  }
+
+  html[data-font-preset="jakarta_cairo"] {
+    --font-arabic: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-latin: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+  }
+
+  html[data-font-preset="editorial"] {
+    --font-arabic: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
+    --font-latin: Georgia, "Plus Jakarta Sans", serif;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-latin);
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .mobile-touch-target {
+    min-height: 44px;
+  }
+}
+
+.btn-brand {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border-radius: var(--brand-radius);
+  transition: background-color 150ms ease, opacity 150ms ease, transform 120ms ease;
+}
+
+.btn-brand:hover:not(:disabled) {
+  background-color: var(--brand-primary-hover);
+}
+
+.btn-brand:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.text-brand {
+  color: var(--brand-primary);
+}
+
+.bg-brand-soft {
+  background-color: var(--brand-primary-soft);
+}
+
+.border-brand {
+  border-color: var(--brand-primary);
+}
+
+/* WCAG 2.1 AA: High-contrast visible focus indicator for keyboard navigation */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [role="combobox"]:focus-visible,
+  [role="menuitem"]:focus-visible,
+  [role="option"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid #065f46;
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+.skip-to-content {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  background-color: #022c22;
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+}
+
+.skip-to-content:focus {
+  inset-inline-start: 0.75rem;
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* WCAG 2.3.3: Respect reduced motion preferences across all animations & transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes qr-scan-sweep {
+  0%,
+  100% {
+    transform: translateY(-76px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(76px);
+    opacity: 0.95;
+  }
+}
+
+.qr-scan-beam {
+  animation: qr-scan-sweep 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Smooth Micro-Interactions: Task Completion Checkmarks & Attendance Verification Badges */
+@keyframes task-check-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.35;
+  }
+  58% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  82% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes task-check-stroke {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes task-check-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes verification-badge-enter {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  65% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes verification-pending-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes verification-pending-halo {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes verification-flag-nudge {
+  0% {
+    transform: rotate(0deg) scale(0.88);
+  }
+  28% {
+    transform: rotate(-11deg) scale(1.14);
+  }
+  56% {
+    transform: rotate(8deg) scale(1.06);
+  }
+  80% {
+    transform: rotate(-4deg) scale(1);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes verification-flag-halo {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-task-check-pop {
+  animation: task-check-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-task-check-stroke {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: task-check-stroke 260ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.animate-task-check-ring {
+  animation: task-check-ring 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-verification-enter {
+  animation: verification-badge-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pending-breathe {
+  animation: verification-pending-breathe 2.4s ease-in-out infinite;
+}
+
+.animate-pending-halo {
+  animation: verification-pending-halo 2.4s ease-in-out infinite;
+}
+
+.animate-flag-nudge {
+  transform-origin: center bottom;
+  animation: verification-flag-nudge 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-flag-halo {
+  animation: verification-flag-halo 2.2s ease-out infinite;
+}
+
+/* Screen-hidden institutional header that reveals only on A4 print */
+.print-only-header {
+  display: none;
+}
+
+.batch-print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10pt !important;
+    line-height: 1.45 !important;
+    overflow: visible !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print,
+  .screen-only-in-print {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: flex !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .batch-print-only {
+    display: block !important;
+  }
+
+  .print-page-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Prevent clipping of wide student profile and transcript tables */
+  .overflow-x-auto,
+  .print-card {
+    overflow: visible !important;
+  }
+
+  .print-card {
+    border-color: #94a3b8 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  /* Keep headings attached to the table or section below them */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  caption {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Keep critical archival containers intact across A4 page boundaries */
+  .print-avoid-break,
+  .print-letterhead,
+  .print-student-profile,
+  .print-profile-strip,
+  .print-summary-strip,
+  .print-signature-block,
+  .print-archival-footer,
+  .print-kpi-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Preserve compact horizontal 4-column KPI strip & 3-column ID strip on A4 portrait */
+  .print-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-profile-strip {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px 12px !important;
+    border-color: #64748b !important;
+    background-color: #f8fafc !important;
+  }
+
+  .print-kpi-card {
+    border-color: #94a3b8 !important;
+    padding: 8px 10px !important;
+    box-shadow: none !important;
+  }
+
+  .print-signature-block {
+    margin-top: 20pt !important;
+    break-before: avoid-page !important;
+    page-break-before: avoid !important;
+  }
+
+  /* A4 archival table pagination, header repetition & border clarity */
+  table,
+  .print-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  tr,
+  tbody tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-table th,
+  .print-table td,
+  .print-only-sheet table th,
+  .print-only-sheet table td {
+    border-color: #64748b !important;
+    padding: 5px 7px !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    color: #0f172a !important;
+  }
+
+  .print-table thead th,
+  .print-only-sheet table thead th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+  }
+
+  /* Keep notification items whole when printed */
+  .print-notice-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Dynamic security watermark repeats crisply on every printed A4 page */
+  .print-watermark-layer {
+    display: block !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    overflow: hidden !important;
+    mix-blend-mode: multiply !important;
+    z-index: 50 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-watermark-layer--fixed {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+
+  .print-watermark-layer--absolute {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+
+  .print-watermark-edge {
+    position: fixed !important;
+    inset-block: 10mm !important;
+    inset-inline-end: 2mm !important;
+    writing-mode: vertical-rl !important;
+    transform: rotate(180deg) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-size: 6.5pt !important;
+    letter-spacing: 0.06em !important;
+    opacity: 0.55 !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Screen & html2canvas PDF capture styling for dynamic watermarks */
+.print-watermark-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+}
+
+.print-watermark-edge {
+  position: absolute;
+  inset-block: 16px;
+  inset-inline-end: 6px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.42;
+  pointer-events: none;
+  white-space: nowrap;
+}
